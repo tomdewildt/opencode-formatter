@@ -1,0 +1,52 @@
+{
+  "name": "@tomdewildt/opencode-formatter",
+  "version": "0.0.0",
+  "description": "OpenCode plugin that formats every file the agent edits with the project's own formatter and tells the model when that changed the file",
+  "keywords": [
+    "formatter",
+    "opencode",
+    "opencode-plugin",
+    "oxfmt",
+    "prettier",
+    "rustfmt"
+  ],
+  "homepage": "https://github.com/tomdewildt/opencode-formatter",
+  "bugs": {
+    "url": "https://github.com/tomdewildt/opencode-formatter/issues"
+  },
+  "license": "MIT",
+  "author": "Tom de Wildt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tomdewildt/opencode-formatter.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/server.js"
+  },
+  "scripts": {
+    "build": "bun run build.ts",
+    "lint": "oxlint --disable-nested-config .",
+    "format": "oxfmt --disable-nested-config --check build.ts oxfmt.config.ts oxlint.config.ts src/ test/",
+    "types": "tsc --noEmit",
+    "test": "bun run test:unit && bun run test:e2e",
+    "test:unit": "bun --config=bunfig.unit.toml test",
+    "test:e2e:install": "bun test/e2e/scripts/install-formatters.ts --update",
+    "test:e2e": "bun --config=bunfig.e2e.toml test test/e2e"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "^0.2.0",
+    "@opencode/plugin": "^2.0.29",
+    "@types/bun": "^1.4.3",
+    "oxfmt": "^0.73.0",
+    "oxlint": "^1.94.0",
+    "tsrs": "^7.1.0-beta.tsrs3",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.0.25"
+  }
+}
